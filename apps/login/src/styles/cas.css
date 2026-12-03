@@ -178,7 +178,8 @@ body textarea {
   line-height: normal;
   flex: 1;
   min-width: 0;
-  padding: 0;
+  /* The browser's default input padding, which cas-fe keeps. */
+  padding: 1px 2px;
 }
 
 /* No outline, ring or border on the field itself, as in cas-fe: focus only
