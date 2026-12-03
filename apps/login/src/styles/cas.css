@@ -179,6 +179,19 @@ body textarea {
   padding: 0;
 }
 
+/* No outline, ring or border on the field itself, as in cas-fe: focus only
+   lightens the box (.cas-input:focus-within). Overrides @tailwindcss/forms,
+   which gives focused inputs a blue ring and border. */
+.cas-input-field:focus,
+.cas-input-field:focus-visible {
+  outline: none;
+  border: none;
+  box-shadow: none;
+  --tw-ring-color: transparent;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-ring-offset-shadow: 0 0 #0000;
+}
+
 .cas-input-field::placeholder {
   color: rgba(255, 255, 255, 0.6);
 }
