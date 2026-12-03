@@ -117,5 +117,5 @@ export const ThemeWrapper = ({ children, branding }: Props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [branding?.themeMode]);
 
-  return <div>{children}</div>;
+  return <div className="cas-theme">{children}</div>;
 };
