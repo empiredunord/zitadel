@@ -148,7 +148,7 @@ export function PasswordForm({ loginSettings, loginName, organization, defaultOr
           </div>
         )}
 
-        <div className="mt-8 flex w-full flex-row items-center">
+        <div className="mt-4 flex w-full flex-row items-center">
           <BackButton data-testid="back-button" />
           <span className="flex-grow"></span>
           <Button
@@ -159,7 +159,7 @@ export function PasswordForm({ loginSettings, loginName, organization, defaultOr
             onClick={handleSubmit(submitPassword)}
             data-testid="submit-button"
           >
-            {loading && <Spinner className="mr-2 h-5 w-5" />} <Translated i18nKey="verify.submit" namespace="password" />
+            {loading && <Spinner className="mr-2 h-5 w-5" />} <Translated i18nKey="cas.submit" namespace="loginname" />
           </Button>
         </div>
       </form>
