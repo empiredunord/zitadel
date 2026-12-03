@@ -148,12 +148,11 @@ export function PasswordForm({ loginSettings, loginName, organization, defaultOr
           </div>
         )}
 
-        <div className="mt-4 flex w-full flex-row items-center">
+        <div className="mt-4 flex w-full flex-row items-center gap-2">
           <BackButton data-testid="back-button" />
-          <span className="flex-grow"></span>
           <Button
             type="submit"
-            className="self-end"
+            className="flex-1"
             variant={ButtonVariants.Primary}
             disabled={loading || !formState.isValid}
             onClick={handleSubmit(submitPassword)}
