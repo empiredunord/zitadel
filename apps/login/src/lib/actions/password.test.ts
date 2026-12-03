@@ -11,7 +11,7 @@ vi.mock("next/headers", () => ({
 
 vi.mock("@zitadel/client", () => ({
   create: vi.fn(),
-  Code: { FailedPrecondition: 9 },
+  Code: { InvalidArgument: 3, FailedPrecondition: 9 },
   ConnectError: class extends Error {
     code: number;
     constructor(msg: string, code: number) {
@@ -378,7 +378,7 @@ describe("sendPassword", () => {
       checks: { password: { password: "password" } } as any,
     });
 
-    expect(result).toEqual({ error: "errors.couldNotVerifyPassword" });
+    expect(result).toEqual({ error: "errors.wrongEmailOrPassword" });
   });
 
   test("should return generic error when password verification fails and ignoreUnknownUsernames is true", async () => {
@@ -412,6 +412,42 @@ describe("sendPassword", () => {
     });
 
     expect(result).toEqual({ error: "errors.failedToAuthenticateNoLimit" });
+  });
+
+  test("should say wrong email or password when Zitadel rejects the password without an attempt count", async () => {
+    mockGetSessionCookieByLoginName.mockResolvedValue(null);
+    mockSearchUsers.mockResolvedValue({
+      result: [{ userId: "user123", type: { case: "human", value: {} }, state: 1 }],
+    });
+    mockGetLoginSettings.mockResolvedValue({ ignoreUnknownUsernames: false, allowLocalAuthentication: true });
+    mockCreateSessionAndUpdateCookie.mockRejectedValue(
+      new ClassifiedConnectError(new ConnectError("Password is invalid", Code.InvalidArgument)),
+    );
+
+    const result = await sendPassword({
+      loginName: "user@example.com",
+      checks: { password: { password: "wrong" } } as any,
+    });
+
+    expect(result).toEqual({ error: "errors.wrongEmailOrPassword" });
+  });
+
+  test("should keep the generic error when session creation fails for another reason", async () => {
+    mockGetSessionCookieByLoginName.mockResolvedValue(null);
+    mockSearchUsers.mockResolvedValue({
+      result: [{ userId: "user123", type: { case: "human", value: {} }, state: 1 }],
+    });
+    mockGetLoginSettings.mockResolvedValue({ ignoreUnknownUsernames: false, allowLocalAuthentication: true });
+    mockCreateSessionAndUpdateCookie.mockRejectedValue(
+      new ClassifiedConnectError(new ConnectError("database down", Code.Internal)),
+    );
+
+    const result = await sendPassword({
+      loginName: "user@example.com",
+      checks: { password: { password: "correct" } } as any,
+    });
+
+    expect(result).toEqual({ error: "errors.couldNotCreateSessionForUser" });
   });
 
   // Regression tests for: https://github.com/zitadel/zitadel/issues/12025
@@ -502,7 +538,7 @@ describe("sendPassword", () => {
       checks: { password: { password: "password" } } as any,
     });
 
-    expect(result).toEqual({ error: "errors.couldNotVerifyPassword" });
+    expect(result).toEqual({ error: "errors.wrongEmailOrPassword" });
     expect(mockCreateSessionAndUpdateCookie).not.toHaveBeenCalled();
   });
 

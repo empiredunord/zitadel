@@ -280,7 +280,7 @@ export async function sendPassword(
           if (loginSettingsByContext?.ignoreUnknownUsernames) {
             return { error: t("errors.failedToAuthenticateNoLimit") };
           }
-          return { error: t("errors.couldNotVerifyPassword") };
+          return { error: t("errors.wrongEmailOrPassword") };
         }
       } else if (userLoginSettings.disableLoginWithEmail) {
         if (
@@ -291,7 +291,7 @@ export async function sendPassword(
           if (loginSettingsByContext?.ignoreUnknownUsernames) {
             return { error: t("errors.failedToAuthenticateNoLimit") };
           }
-          return { error: t("errors.couldNotVerifyPassword") };
+          return { error: t("errors.wrongEmailOrPassword") };
         }
       } else if (userLoginSettings.disableLoginWithPhone) {
         if (
@@ -302,7 +302,7 @@ export async function sendPassword(
           if (loginSettingsByContext?.ignoreUnknownUsernames) {
             return { error: t("errors.failedToAuthenticateNoLimit") };
           }
-          return { error: t("errors.couldNotVerifyPassword") };
+          return { error: t("errors.wrongEmailOrPassword") };
         }
       }
 
@@ -344,6 +344,11 @@ export async function sendPassword(
         if (loginSettingsByContext?.ignoreUnknownUsernames) {
           return { error: t("errors.failedToAuthenticateNoLimit") };
         }
+        // Zitadel answers a wrong password with InvalidArgument. Without a lockout limit it
+        // sends no attempt count, so say what happened instead of the generic message.
+        if (isClassifiedError(error) && error.code === Code.InvalidArgument) {
+          return { error: t("errors.wrongEmailOrPassword") };
+        }
         return { error: t("errors.couldNotCreateSessionForUser") };
       }
     } else {
@@ -352,7 +357,7 @@ export async function sendPassword(
       if (loginSettingsByContext?.ignoreUnknownUsernames) {
         return { error: t("errors.failedToAuthenticateNoLimit") };
       }
-      return { error: t("errors.couldNotVerifyPassword") };
+      return { error: t("errors.wrongEmailOrPassword") };
     }
   }
 
