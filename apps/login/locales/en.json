@@ -51,6 +51,14 @@
       "passkeysNotAllowed": "Passkeys not allowed! Contact your administrator for more information.",
       "couldNotFindIdentityProvider": "Could not find identity provider.",
       "userNotActive": "User is not active. Contact your administrator for more information."
+    },
+    "cas": {
+      "email": "Email",
+      "password": "Password",
+      "submit": "Login",
+      "errors": {
+        "signInFailed": "Could not sign in. Try again."
+      }
     }
   },
   "zitadel": {

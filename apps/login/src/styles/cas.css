@@ -1,0 +1,325 @@
+/*
+ * Come and Stay look for the login UI, matching cas-fe's sign-in page
+ * (cas-fe src/pages/Auth; static copy in empiredunord/auth login-theme/reference.html).
+ * Classes mirror cas-fe's CSS modules: Auth (.cas-auth, .cas-card), Input
+ * (.cas-input, inverted variant), Button (.cas-button) and Notification
+ * (.cas-notification). Plain CSS outside Tailwind's layers, so it wins over
+ * utility classes still used on other screens.
+ */
+
+:root {
+  --cas-font: Helvetica, Arial, sans-serif;
+  --cas-white: #ffffff;
+  --cas-accent: #e76600;
+  --cas-accent-hover: #d86000;
+  --cas-warning: #c32b10;
+  --cas-warning-hover: #a8240d;
+
+  color-scheme: dark;
+  font-family: var(--cas-font);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Zitadel's branding colors feed the Tailwind classes left on other screens. */
+  --theme-dark-primary-400: var(--cas-accent-hover) !important;
+  --theme-dark-primary-500: var(--cas-accent) !important;
+  --theme-dark-primary-contrast-500: var(--cas-white) !important;
+  --theme-dark-text-500: var(--cas-white) !important;
+  --theme-dark-text-secondary-500: rgba(255, 255, 255, 0.75) !important;
+  --theme-dark-link-500: var(--cas-white) !important;
+  --theme-dark-warn-500: #ff8a80 !important;
+  --theme-dark-background-400: rgba(255, 255, 255, 0.1) !important;
+  --theme-dark-background-500: rgba(255, 255, 255, 0.15) !important;
+  --theme-dark-background-600: #1a1a1a !important;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #1a1a1a;
+  color: var(--cas-white);
+  font-family: var(--cas-font);
+}
+
+body button,
+body input,
+body select,
+body textarea {
+  font-family: inherit;
+}
+
+/* Auth.module.css: .auth */
+.cas-auth {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.65)),
+    url("./cas/bg.jpg") center / cover no-repeat;
+  background-color: #888;
+}
+
+/* Auth.module.css: .auth-card. The blur goes through a variable: the build's
+   CSS minifier otherwise keeps only -webkit-backdrop-filter, which Chrome ignores. */
+.cas-card {
+  --cas-blur: blur(12px);
+
+  width: min(100%, 380px);
+  background: rgba(26, 26, 26, 0.55);
+  backdrop-filter: var(--cas-blur);
+  -webkit-backdrop-filter: var(--cas-blur);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+/* Screens other than the sign-in form keep a title and description above the form. */
+.cas-card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.cas-card-header h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--cas-white);
+}
+
+.cas-card-header p,
+.cas-card-header .ztdl-p {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.cas-card-body {
+  text-align: left;
+}
+
+/* Auth.module.css: .auth-form, .auth-inputs */
+.cas-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cas-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Input.module.css, inverted variant */
+.cas-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+}
+
+.cas-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--cas-white);
+  padding: 9px 18px;
+  transition: background 0.2s;
+  cursor: text;
+}
+
+.cas-input:focus-within {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.cas-input-error {
+  border-color: #ff34278c;
+}
+
+.cas-input-disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.cas-input-icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.cas-input-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cas-input-field {
+  appearance: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
+  font-family: inherit;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+}
+
+.cas-input-field::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Browser autofill would otherwise paint the field white. */
+.cas-input-field:-webkit-autofill,
+.cas-input-field:-webkit-autofill:hover,
+.cas-input-field:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--cas-white);
+  caret-color: var(--cas-white);
+  transition: background-color 100000s ease-in-out 0s;
+}
+
+.cas-input-suffix {
+  flex-shrink: 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.cas-field-message {
+  padding: 0 18px;
+  font-size: 12px;
+  color: #ff8a80;
+}
+
+.cas-field-success {
+  padding: 0 18px;
+  font-size: 12px;
+  color: #4ade80;
+}
+
+/* Button.module.css */
+.cas-button {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--cas-white);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  line-height: normal;
+  padding: 9px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background 0.2s;
+  gap: 8px;
+}
+
+.cas-button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.cas-button:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.cas-button-primary {
+  background: var(--cas-accent);
+}
+
+.cas-button-primary:not(:disabled):hover {
+  background: var(--cas-accent-hover);
+}
+
+.cas-button-warning {
+  background: var(--cas-warning);
+}
+
+.cas-button-warning:not(:disabled):hover {
+  background: var(--cas-warning-hover);
+}
+
+/* Text links and text buttons inside the card ("Reset password", ...) */
+.cas-card a,
+.cas-card-body button:not(.cas-button) {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.cas-card a:hover,
+.cas-card-body button:not(.cas-button):hover {
+  color: var(--cas-white);
+}
+
+/* Notification.module.css */
+.cas-notification {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 12px;
+  font-size: 13px;
+  text-align: left;
+  padding: 10px 12px;
+}
+
+.cas-notification svg {
+  flex-shrink: 0;
+}
+
+.cas-notification-alert {
+  color: #ffdad4;
+  background: #dc26262e;
+  border: 1px solid #ff34278c;
+}
+
+.cas-notification-alert svg {
+  color: #ff8a80;
+}
+
+.cas-notification-info {
+  color: #dbeafe;
+  background: #2563eb2e;
+  border: 1px solid #3b82f68c;
+}
+
+.cas-notification-info svg {
+  color: #60a5fa;
+}
+
+/* Loading placeholder */
+.cas-card .skeleton {
+  border-radius: 16px;
+  --accents-1: rgba(255, 255, 255, 0.08);
+  --accents-2: rgba(255, 255, 255, 0.16);
+}
+
+@media (max-width: 767px) {
+  .cas-input {
+    padding: 9px 12px;
+  }
+}
+
+/* ThemeWrapper's element around each screen's card */
+.cas-theme {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
