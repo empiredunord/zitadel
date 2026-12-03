@@ -49,16 +49,14 @@ export default async function Page(props: { searchParams: Promise<any> }) {
         <h1>
           <Translated i18nKey="title" namespace="signedin" data={{ user: sessionFactors?.factors?.user?.displayName }} />
         </h1>
-        <p className="ztdl-p mb-6 block">
-          <Translated i18nKey="description" namespace="signedin" />
-        </p>
-
-        <UserAvatar
-          loginName={loginName ?? sessionFactors?.factors?.user?.loginName}
-          displayName={sessionFactors?.factors?.user?.displayName ?? loginName}
-          showDropdown={!(requestId && requestId.startsWith("device_"))}
-          searchParams={searchParams}
-        />
+        <div className="mt-4">
+          <UserAvatar
+            loginName={loginName ?? sessionFactors?.factors?.user?.loginName}
+            displayName={sessionFactors?.factors?.user?.displayName ?? loginName}
+            showDropdown={!(requestId && requestId.startsWith("device_"))}
+            searchParams={searchParams}
+          />
+        </div>
       </div>
 
       <div className="w-full">
