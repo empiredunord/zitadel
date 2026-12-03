@@ -106,15 +106,6 @@ export default async function Page(props: { searchParams: Promise<Record<string 
 
   return (
     <DynamicTheme branding={branding}>
-      <div className="flex flex-col space-y-4">
-        <h1>
-          <Translated i18nKey="title" namespace="accounts" />
-        </h1>
-        <p className="ztdl-p">
-          <Translated i18nKey="description" namespace="accounts" />
-        </p>
-      </div>
-
       <div className="w-full">
         <div className="flex w-full flex-col space-y-2">
           <SessionsList sessions={sessions} requestId={requestId} />
