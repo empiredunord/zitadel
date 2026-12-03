@@ -53,6 +53,8 @@ body textarea {
 
 /* Auth.module.css: .auth */
 .cas-auth {
+  /* cas-fe uses the browser's default line height; Tailwind's base sets 1.5. */
+  line-height: normal;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -65,15 +67,12 @@ body textarea {
   background-color: #888;
 }
 
-/* Auth.module.css: .auth-card. The blur goes through a variable: the build's
-   CSS minifier otherwise keeps only -webkit-backdrop-filter, which Chrome ignores. */
+/* Auth.module.css: .auth-card. Only the standard backdrop-filter: given both,
+   the build's CSS minifier keeps just the -webkit- one, which Chrome ignores. */
 .cas-card {
-  --cas-blur: blur(12px);
-
   width: min(100%, 380px);
   background: rgba(26, 26, 26, 0.55);
-  backdrop-filter: var(--cas-blur);
-  -webkit-backdrop-filter: var(--cas-blur);
+  backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 18px;
   padding: 24px;
@@ -221,7 +220,9 @@ body textarea {
   cursor: pointer;
   font-size: 14px;
   font-weight: 600;
-  font-family: inherit;
+  /* cas-fe's buttons don't set a font, so they render in the browser's default
+     for buttons (Arial) rather than the page's Helvetica. */
+  font-family: Arial, sans-serif;
   line-height: normal;
   padding: 9px 16px;
   display: inline-flex;
