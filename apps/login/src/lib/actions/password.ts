@@ -278,7 +278,7 @@ export async function sendPassword(
 
       // recheck login settings after user discovery, as the search might have been done without org scope
       if (!isAllowedLoginName({ user, loginName: command.loginName, loginSettings: userLoginSettings })) {
-        return fail("login_name_mismatch", "errors.couldNotVerifyPassword");
+        return fail("login_name_mismatch", "errors.wrongEmailOrPassword");
       }
 
       const checks = create(ChecksSchema, {
@@ -315,10 +315,15 @@ export async function sendPassword(
             }),
           };
         }
+        // Zitadel answers a wrong password with InvalidArgument. Without a lockout limit it
+        // sends no attempt count, so say what happened instead of the generic message.
+        if (isClassifiedError(error) && error.code === Code.InvalidArgument) {
+          return fail("session_creation_failed", "errors.wrongEmailOrPassword");
+        }
         return fail("session_creation_failed", "errors.couldNotCreateSessionForUser");
       }
     } else {
-      return fail("user_not_found", "errors.couldNotVerifyPassword");
+      return fail("user_not_found", "errors.wrongEmailOrPassword");
     }
   }
 
